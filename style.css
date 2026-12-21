@@ -1,0 +1,1471 @@
+/* ==============================
+   MỘC RESTAURANT - STYLE.CSS
+   Giao diện tối giản, tinh tế
+   ============================== */
+
+/* 1. Thiết lập chung */
+:root {
+    --green: #263b30;
+    --green-light: #385344;
+    --cream: #ede5d8;
+    --paper: #f8f6f1;
+    --brown: #8a6238;      /* đậm hơn bản cũ (#a9835b) để chữ đọc rõ hơn */
+    --ink: #252923;
+    --muted: #5f6157;      /* đậm hơn bản cũ (#77796f) để đạt độ tương phản chuẩn */
+    --white: #ffffff;
+    --line: #dedbd2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;      /* cuộn mượt khi bấm menu */
+    scroll-padding-top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+/* Viền nổi bật khi dùng bàn phím (phím Tab) */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--brown);
+    outline-offset: 3px;
+}
+
+.section-wrap {
+    width: min(1120px, 88%);
+    margin: 0 auto;
+}
+
+/* 2. Thanh đầu trang */
+.site-header {
+    min-height: 82px;
+    padding: 14px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background-color: var(--paper);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--green);
+    border-radius: 50%;
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 23px;
+}
+
+.brand-name {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.brand-name small {
+    display: block;
+    margin-top: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.5vw, 34px);
+}
+
+.main-nav a,
+.header-booking {
+    font-size: 14px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.main-nav a {
+    color: #474b42;
+    transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.text-link:hover {
+    color: var(--brown);
+}
+
+.header-booking {
+    padding: 10px 16px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.header-booking:hover {
+    color: var(--white);
+    background-color: var(--green);
+}
+
+.header-booking span {
+    margin-left: 8px;
+}
+
+/* 3. Banner trang chủ */
+.hero {
+    position: relative;
+    min-height: 610px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: #45483d;
+}
+
+.hero-image,
+.hero-shade {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-image {
+    background-image: url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=88");
+    background-position: center 52%;
+    background-size: cover;
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, rgba(20, 32, 25, 0.83), rgba(20, 32, 25, 0.46) 55%, rgba(20, 32, 25, 0.12));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, 88%);
+    margin: 0 auto;
+    padding: 90px 0 110px;
+    color: var(--white);
+}
+
+.eyebrow {
+    margin-bottom: 16px;
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.eyebrow-light {
+    color: #d9c5a6;
+}
+
+.hero h1,
+.section-heading h2,
+.menu-heading h2,
+.space-copy h2,
+.hours-layout h2,
+.booking-copy h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(38px, 5.5vw, 66px);
+    font-weight: normal;
+    line-height: 1.12;
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.menu-heading h2 em,
+.space-copy h2 em,
+.hours-layout h2 em,
+.booking-copy h2 em {
+    font-weight: normal;
+}
+
+.hero h1 em {
+    color: #e4d4ba;
+}
+
+.hero-description {
+    max-width: 440px;
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 16px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.button {
+    min-height: 46px;
+    padding: 12px 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button-light {
+    color: var(--green);
+    background-color: var(--cream);
+}
+
+.button-light:hover {
+    background-color: var(--white);
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.text-link span {
+    margin-left: 8px;
+}
+
+.text-link-light {
+    color: var(--white);
+}
+
+.text-link-light:hover {
+    color: #e4d4ba;
+}
+
+.hero-note {
+    position: absolute;
+    right: 6%;
+    bottom: 28px;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.hero-note span {
+    margin-right: 12px;
+    color: #e4d4ba;
+}
+
+/* 4. Phần giới thiệu */
+.intro {
+    padding-top: 112px;
+    padding-bottom: 112px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.section-heading h2,
+.menu-heading h2,
+.space-copy h2,
+.booking-copy h2 {
+    color: var(--green);
+    font-size: clamp(34px, 4vw, 49px);
+}
+
+.section-heading h2 em,
+.menu-heading h2 em,
+.space-copy h2 em,
+.booking-copy h2 em {
+    color: var(--brown);
+}
+
+.intro-copy p,
+.space-copy > p:not(.eyebrow),
+.booking-copy > p:not(.eyebrow) {
+    margin-bottom: 15px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.intro-copy .text-link {
+    margin-top: 12px;
+}
+
+/* 5. Thực đơn */
+.menu-section {
+    padding: 100px 0 92px;
+    background-color: var(--cream);
+}
+
+.menu-heading {
+    margin-bottom: 38px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.menu-intro {
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.menu-card {
+    min-width: 0;
+}
+
+.menu-photo {
+    position: relative;
+    height: 265px;
+    overflow: hidden;
+    background-color: #d6d0c3;
+}
+
+.menu-photo img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.menu-card:hover .menu-photo img {
+    transform: scale(1.04);
+}
+
+.dish-number {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    background-color: rgba(248, 246, 241, 0.92);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.dish-info {
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 12px;
+}
+
+.dish-info h3 {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.dish-info p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dish-price {
+    padding-top: 5px;
+    color: var(--brown);
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.menu-disclaimer {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* 6. Không gian nhà hàng */
+.space-section {
+    padding-top: 112px;
+    padding-bottom: 112px;
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 78px;
+    align-items: center;
+}
+
+.space-image {
+    height: 470px;
+    overflow: hidden;
+    background-color: #d6d0c3;
+}
+
+.space-image img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.space-copy h2 {
+    margin-bottom: 22px;
+}
+
+.feature-list {
+    margin: 22px 0 27px;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.feature-list li {
+    margin-bottom: 7px;
+    padding-left: 4px;
+}
+
+/* 7. Giờ hoạt động và bảng */
+.hours-section {
+    padding: 76px 0;
+    color: var(--white);
+    background-color: var(--green);
+}
+
+.hours-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.hours-layout h2 {
+    font-size: clamp(36px, 4vw, 48px);
+}
+
+.hours-layout h2 em {
+    color: #d9c5a6;
+}
+
+.hours-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.hours-table-wrap th,
+.hours-table-wrap td {
+    padding: 13px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: left;
+}
+
+.hours-table-wrap th {
+    color: #d9c5a6;
+    font-weight: normal;
+}
+
+.hours-table-wrap td:last-child,
+.hours-table-wrap th:last-child {
+    text-align: right;
+}
+
+.hours-note {
+    margin-top: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+}
+
+/* 7b. Video giới thiệu và thư viện ảnh */
+.video-section,
+.gallery-section {
+    padding-bottom: 90px;
+}
+
+.video-section .section-heading,
+.gallery-section .section-heading {
+    margin-bottom: 30px;
+}
+
+.video-section h2,
+.gallery-section h2 {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.video-section h2 em,
+.gallery-section h2 em {
+    color: var(--brown);
+}
+
+video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;      /* giữ khung hình 16:9 */
+    background-color: #1d2e25;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #d6d0c3;
+}
+
+.gallery-item img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 24px 14px 10px;
+    color: var(--white);
+    font-size: 13px;
+    background: linear-gradient(transparent, rgba(20, 32, 25, 0.75));
+}
+
+/* 7c. Slide món ăn (băng chuyền ngang) */
+.slider-section {
+    padding-bottom: 90px;
+}
+
+.slider-head {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.slider-section h2 {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.slider-section h2 em {
+    color: var(--brown);
+}
+
+.slider-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.slider-btn {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    background: transparent;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.slider-btn:hover,
+.slider-btn:focus-visible {
+    color: var(--white);
+    background-color: var(--green);
+}
+
+.slider-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;   /* các slide "dính" vào vị trí khi cuộn */
+    padding-bottom: 14px;
+}
+
+.slide {
+    flex: 0 0 calc((100% - 48px) / 3);   /* hiện 3 slide cùng lúc */
+    scroll-snap-align: start;
+}
+
+.slide-photo {
+    position: relative;
+    height: 265px;
+    overflow: hidden;
+    background-color: #d6d0c3;
+}
+
+.slide-photo img {
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.slide:hover .slide-photo img {
+    transform: scale(1.04);
+}
+
+/* 8. Biểu mẫu đặt bàn */
+.booking-section {
+    padding-top: 112px;
+    padding-bottom: 112px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 90px;
+}
+
+.booking-copy h2 {
+    margin-bottom: 22px;
+}
+
+.booking-contact {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.booking-contact strong {
+    color: var(--green);
+}
+
+.booking-form {
+    padding: 30px;
+    background-color: var(--white);
+    border: 1px solid #ebe8df;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-field {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-field label {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-field label span {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    color: var(--ink);
+    background-color: #fcfbf8;
+    font: inherit;
+    font-size: 14px;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--green-light);
+    outline: 2px solid var(--green-light);
+    outline-offset: 1px;
+}
+
+.button-dark {
+    width: 100%;
+    color: var(--white);
+    background-color: var(--green);
+}
+
+.button-dark:hover {
+    background-color: var(--green-light);
+}
+
+/* 9. Liên hệ và bản đồ */
+.contact-section {
+    padding: 75px 0;
+    color: var(--white);
+    background-color: #1d2e25;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.contact-copy h2 {
+    margin-bottom: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    font-weight: normal;
+}
+
+.contact-copy address {
+    margin-bottom: 22px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-style: normal;
+    line-height: 2.1;
+}
+
+.map-frame {
+    height: 300px;
+    overflow: hidden;
+    background-color: #e5e0d5;
+}
+
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 10. Chân trang */
+.site-footer {
+    padding: 30px 6%;
+    text-align: center;
+    background-color: #17251e;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+}
+
+.footer-brand {
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.footer-brand span {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.site-footer > p {
+    margin-top: 8px;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+/* 11. Điều chỉnh giao diện cho máy tính bảng và điện thoại */
+@media screen and (max-width: 850px) {
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        padding-top: 8px;
+    }
+
+    .intro,
+    .space-section,
+    .booking-section {
+        gap: 42px;
+    }
+
+    .menu-photo {
+        height: 220px;
+    }
+
+    .slide {
+        flex-basis: calc((100% - 24px) / 2);   /* máy tính bảng: 2 slide */
+    }
+}
+
+@media screen and (max-width: 620px) {
+    .site-header {
+        padding: 14px 6%;
+    }
+
+    .main-nav {
+        gap: 12px 19px;
+    }
+
+    .main-nav a {
+        font-size: 13px;
+    }
+
+    .header-booking {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero-content {
+        padding: 75px 0 90px;
+    }
+
+    .hero-note {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .intro,
+    .space-section,
+    .hours-layout,
+    .booking-section,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .intro,
+    .space-section,
+    .booking-section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .intro,
+    .space-section,
+    .booking-section,
+    .contact-layout {
+        gap: 30px;
+    }
+
+    .menu-section {
+        padding: 75px 0;
+    }
+
+    .menu-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .menu-photo {
+        height: 260px;
+    }
+
+    .space-image {
+        height: 320px;
+    }
+
+    .hours-layout {
+        gap: 30px;
+    }
+
+    .slide {
+        flex-basis: 78%;      /* điện thoại: mỗi lần hiện gần 1 slide */
+    }
+
+    .slide-photo {
+        height: 230px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .booking-form {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-section {
+        padding: 65px 0;
+    }
+
+    .map-frame {
+        height: 260px;
+    }
+}
+
+/* 12. Thông báo đặt bàn thành công */
+.booking-success {
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    border: 1px solid #2f7d4f;
+    border-left-width: 6px;
+    color: #1d4d33;
+    background-color: #e8f5ec;
+    font-size: 14px;
+}
+
+.booking-success[hidden] {
+    display: none;
+}
+
+.booking-success strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+/* 13. Liên kết, trang thực đơn đầy đủ */
+.menu-more {
+    margin-top: 26px;
+}
+
+.contact-copy address a {
+    color: var(--white);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+.footer-links a {
+    color: #d9c5a6;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.page-menu {
+    padding: 70px 0 90px;
+}
+
+.page-title {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.page-title em {
+    color: var(--brown);
+}
+
+.page-intro {
+    margin: 14px 0 30px;
+    max-width: 480px;
+}
+
+.menu-table-wrap {
+    overflow-x: auto;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background-color: var(--white);
+}
+
+.menu-table caption {
+    padding-bottom: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: left;
+}
+
+.menu-table th,
+.menu-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.menu-table th {
+    color: var(--white);
+    background-color: var(--green);
+    font-weight: normal;
+}
+
+.menu-table tbody tr:nth-child(even) {
+    background-color: #fcfbf8;
+}
+
+.menu-table tbody tr:hover {
+    background-color: var(--cream);
+}
+
+.menu-table td:first-child {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.menu-table td:last-child,
+.menu-table th:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.page-actions {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+@media screen and (max-width: 620px) {
+    .menu-table {
+        font-size: 13px;
+    }
+
+    .menu-table th,
+    .menu-table td {
+        padding: 10px 8px;
+    }
+
+    .menu-table th:nth-child(3),
+    .menu-table td:nth-child(3) {
+        display: none;      /* ẩn cột "Nhóm" trên điện thoại cho bảng gọn */
+    }
+}
+
+/* ============================================================
+   14. BẢNG MÀU MỚI: VÀNG CHAMPAGNE · NÂU ẤM · XANH SAGE
+   Phong cách: nhà hàng tinh tế, ấm áp và gần gũi thiên nhiên.
+   Các chi tiết cây lá được tạo bằng CSS, không cần tải thêm ảnh.
+   ============================================================ */
+:root {
+    --green: #435846;
+    --green-light: #627A62;
+    --cream: #F0E5CD;
+    --paper: #FBF8F0;
+    --brown: #78543A;
+    --ink: #302C25;
+    --muted: #68665C;
+    --white: #FFFFFF;
+    --line: #E4DCCB;
+    --gold: #C6A04B;
+    --gold-light: #E8D6A5;
+    --blue-pale: #E3ECEB;
+    --leaf: #9EAF91;
+}
+
+body {
+    background-color: var(--paper);
+}
+
+.site-header {
+    background: rgba(251, 248, 240, 0.97);
+    border-bottom: 1px solid rgba(198, 160, 75, 0.28);
+}
+
+.brand-mark {
+    border: 1px solid var(--gold);
+    color: var(--brown);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.brand-name {
+    color: var(--brown);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-nav a {
+    color: #555448;
+}
+
+.main-nav a:hover,
+.text-link:hover {
+    color: var(--gold);
+}
+
+.header-booking {
+    border-color: var(--gold);
+    color: var(--brown);
+}
+
+.header-booking:hover {
+    color: #332B1D;
+    background-color: var(--gold-light);
+}
+
+.hero {
+    background-color: #39483A;
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, rgba(30, 43, 32, 0.86), rgba(42, 52, 37, 0.52) 56%, rgba(42, 52, 37, 0.16));
+}
+
+.eyebrow {
+    color: var(--gold);
+}
+
+.eyebrow-light,
+.hero h1 em,
+.hero-note span {
+    color: var(--gold-light);
+}
+
+.hero h1,
+.section-heading h2,
+.menu-heading h2,
+.space-copy h2,
+.hours-layout h2,
+.booking-copy h2,
+.video-section h2,
+.gallery-section h2,
+.slider-section h2,
+.page-title {
+    font-family: Arial, Helvetica, sans-serif;
+    letter-spacing: -0.7px;
+}
+
+.section-heading h2 em,
+.menu-heading h2 em,
+.space-copy h2 em,
+.booking-copy h2 em,
+.video-section h2 em,
+.gallery-section h2 em,
+.slider-section h2 em,
+.page-title em {
+    color: var(--brown);
+}
+
+.button-light {
+    color: #382F20;
+    background-color: var(--gold-light);
+    border-color: var(--gold-light);
+}
+
+.button-light:hover {
+    color: #2F2A20;
+    background-color: #F3E7C8;
+}
+
+.text-link-light:hover {
+    color: var(--gold-light);
+}
+
+.intro,
+.space-section,
+.booking-section {
+    position: relative;
+}
+
+/* Dấu lá cách điệu tạo điểm nhấn nhẹ, không che nội dung. */
+.intro::after {
+    content: "❧";
+    position: absolute;
+    right: -18px;
+    top: 38px;
+    color: rgba(112, 139, 103, 0.16);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(88px, 12vw, 150px);
+    line-height: 1;
+    transform: rotate(-18deg);
+    pointer-events: none;
+}
+
+.section-heading .eyebrow::after,
+.space-copy .eyebrow::after,
+.booking-copy .eyebrow::after {
+    content: "  ❧";
+    color: var(--leaf);
+    font-size: 17px;
+}
+
+.menu-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #F2E8D2 0%, #F5EEDC 58%, #E8EFEB 100%);
+}
+
+.menu-section > .section-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.menu-section::after {
+    content: "❦";
+    position: absolute;
+    right: 2.5%;
+    bottom: -44px;
+    color: rgba(86, 117, 82, 0.11);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 190px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.menu-photo,
+.slide-photo {
+    background-color: #E6D9BD;
+    border: 1px solid rgba(120, 84, 58, 0.12);
+}
+
+.dish-number {
+    color: var(--brown);
+    background-color: rgba(248, 241, 222, 0.96);
+    border: 1px solid rgba(198, 160, 75, 0.6);
+}
+
+.dish-info h3 {
+    color: var(--green);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+}
+
+.dish-price {
+    color: var(--brown);
+}
+
+.space-image {
+    border: 7px solid #F0E5CD;
+    outline: 1px solid rgba(198, 160, 75, 0.55);
+    outline-offset: 4px;
+}
+
+.feature-list li::marker {
+    color: var(--gold);
+}
+
+.hours-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #3E5543, #4A604B);
+    border-top: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+}
+
+.hours-section .section-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.hours-section::after {
+    content: "❧";
+    position: absolute;
+    right: 3%;
+    top: -60px;
+    color: rgba(226, 218, 179, 0.10);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 210px;
+    pointer-events: none;
+}
+
+.hours-layout h2 em,
+.hours-table-wrap th {
+    color: var(--gold-light);
+}
+
+.slider-btn {
+    border-color: var(--gold);
+    color: var(--brown);
+    background-color: rgba(255, 255, 255, 0.38);
+}
+
+.slider-btn:hover,
+.slider-btn:focus-visible {
+    color: #332B1D;
+    background-color: var(--gold-light);
+}
+
+.booking-form {
+    background: linear-gradient(145deg, #FFFDF7, var(--blue-pale));
+    border: 1px solid rgba(198, 160, 75, 0.45);
+    box-shadow: 0 14px 38px rgba(72, 69, 48, 0.07);
+}
+
+.form-field label {
+    color: var(--green);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    border-color: #D9DCCF;
+    background-color: rgba(255, 255, 255, 0.82);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--green-light);
+    outline-color: var(--green-light);
+}
+
+.button-dark {
+    color: #352D1E;
+    background: linear-gradient(105deg, #D7B45E, #E9D7A5);
+    border-color: #D0AD59;
+}
+
+.button-dark:hover {
+    color: #2F2A20;
+    background: #F0E2BB;
+}
+
+.contact-section {
+    position: relative;
+    overflow: hidden;
+    background: #293B30;
+    border-top: 3px solid var(--gold);
+}
+
+.contact-section .section-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-section::after {
+    content: "❦";
+    position: absolute;
+    right: 4%;
+    bottom: -84px;
+    color: rgba(226, 218, 179, 0.08);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 230px;
+    pointer-events: none;
+}
+
+.site-footer {
+    background: #202F26;
+    border-top: 1px solid rgba(198, 160, 75, 0.38);
+}
+
+.footer-brand span,
+.footer-links a {
+    color: var(--gold-light);
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.booking-success {
+    border-color: var(--green-light);
+    color: #304735;
+    background-color: #E7EFE5;
+}
+
+.page-menu {
+    position: relative;
+}
+
+.page-menu::after {
+    content: "❧";
+    position: absolute;
+    top: 52px;
+    right: 0;
+    color: rgba(112, 139, 103, 0.16);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 116px;
+    pointer-events: none;
+}
+
+.menu-table {
+    border: 1px solid rgba(198, 160, 75, 0.35);
+}
+
+.menu-table th {
+    color: #3B3325;
+    background: linear-gradient(100deg, #D8B765, #E9D9AD);
+}
+
+.menu-table tbody tr:nth-child(even) {
+    background-color: #F5F1E7;
+}
+
+.menu-table tbody tr:hover {
+    background-color: #E9EFEB;
+}
+
+.menu-table td:first-child {
+    color: var(--green);
+}
+
+@media screen and (max-width: 620px) {
+    .intro::after,
+    .menu-section::after,
+    .hours-section::after,
+    .contact-section::after,
+    .page-menu::after {
+        opacity: 0.5;
+    }
+}

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mô tả ngắn hiển thị trên Google; viewport giúp web hiển thị đúng trên điện thoại -->
+    <meta name="description" content="Mộc Restaurant - không gian ẩm thực Việt tinh tế tại Lâm Đồng.">
+    <title>Mộc Restaurant | Tinh hoa ẩm thực Việt</title>
+    <!-- Liên kết tới tệp CSS ngoài (Bài CSS): tách phần giao diện khỏi nội dung -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Phần đầu trang: logo và thanh điều hướng -->
+    <!-- <header> = phần đầu trang. id="trang-chu" là "mỏ neo" để liên kết #trang-chu cuộn về đây -->
+    <header class="site-header" id="trang-chu">
+        <a class="brand" href="#trang-chu" aria-label="Mộc Restaurant - Trang chủ">
+            <span class="brand-mark">M</span>
+            <span class="brand-name">MỘC <small>RESTAURANT</small></span>
+        </a>
+
+        <!-- <nav> = menu điều hướng. Mỗi <a href="#id"> là siêu liên kết nội bộ tới phần có id tương ứng -->
+        <nav class="main-nav" aria-label="Điều hướng chính">
+            <a href="#gioi-thieu">Câu chuyện</a>
+            <a href="#thuc-don">Thực đơn</a>
+            <a href="#mon-noi-bat">Món nổi bật</a>
+            <a href="#khong-gian">Không gian</a>
+            <a href="#thu-vien">Hình ảnh</a>
+            <!-- Liên kết tới TRANG KHÁC trong cùng website: href trỏ tới tên tệp HTML -->
+            <a href="thuc-don.html">Thực đơn đầy đủ</a>
+            <a href="#lien-he">Liên hệ</a>
+        </nav>
+
+        <a class="header-booking" href="#dat-ban">Đặt bàn <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+        <!-- Banner chính -->
+        <section class="hero" aria-labelledby="hero-title">
+            <!-- Ảnh nền đặt bằng CSS (background-image); role="img" + aria-label mô tả cho người dùng trình đọc màn hình -->
+            <div class="hero-image" role="img" aria-label="Không gian nhà hàng ấm cúng với bàn ăn được chuẩn bị tinh tế"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+                <p class="eyebrow eyebrow-light">ẨM THỰC VIỆT · LÂM ĐỒNG</p>
+                <h1 id="hero-title">Giữ vị thân quen,<br><em>trọn bữa sum vầy.</em></h1>
+                <p class="hero-description">Một chốn dừng chân ấm áp, nơi nguyên liệu gần gũi được nâng niu trong từng món ăn.</p>
+                <div class="hero-actions">
+                    <a class="button button-light" href="#thuc-don">Khám phá thực đơn</a>
+                    <a class="text-link text-link-light" href="#gioi-thieu">Tìm hiểu về Mộc <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="hero-note" aria-hidden="true"><span>01</span> MỘC RESTAURANT · LÂM ĐỒNG</div>
+        </section>
+
+        <!-- Giới thiệu nhà hàng -->
+        <section class="intro section-wrap" id="gioi-thieu">
+            <div class="section-heading">
+                <p class="eyebrow">CÂU CHUYỆN CỦA MỘC</p>
+                <h2>Mộc mạc trong nguyên liệu,<br><em>tinh tế trong trải nghiệm.</em></h2>
+            </div>
+            <div class="intro-copy">
+                <p>Mộc bắt đầu từ mong muốn tạo nên một nơi mọi người có thể ngồi lại, thưởng thức món ngon và dành thời gian trọn vẹn bên nhau.</p>
+                <p>Chúng tôi trân trọng nguyên liệu theo mùa, hương vị Việt thân thuộc và sự chỉn chu trong từng chi tiết — từ căn bếp đến bàn ăn.</p>
+                <a class="text-link" href="#khong-gian">Khám phá không gian <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- Thực đơn: mỗi món là một <article>; ảnh nằm trong <figure>; tên món <h3>; giá <span>.
+             Ba thẻ được CSS Grid xếp thành 3 cột (xem .menu-grid trong style.css) -->
+        <section class="menu-section" id="thuc-don">
+            <div class="section-wrap">
+                <div class="menu-heading">
+                    <div>
+                        <p class="eyebrow">HƯƠNG VỊ TỪ CĂN BẾP MỘC</p>
+                        <h2>Món ngon <em>được chọn lọc.</em></h2>
+                    </div>
+                    <p class="menu-intro">Thực đơn gợi ý với những hương vị gần gũi, được trình bày giản dị và chỉn chu.</p>
+                </div>
+
+                <div class="menu-grid">
+                    <article class="menu-card">
+                        <figure class="menu-photo">
+                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" width="900" height="600" alt="Món khai vị từ rau củ tươi" loading="lazy">
+                            <span class="dish-number">01</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Gỏi rau vườn</h3><p>Rau theo mùa · Sốt mè rang</p></div>
+                            <span class="dish-price">95.000đ</span>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <figure class="menu-photo">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85" width="900" height="600" alt="Bát cơm với rau củ tươi theo mùa" loading="lazy">
+                            <span class="dish-number">02</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Cơm nhà Mộc</h3><p>Cơm thơm · Món mặn · Rau theo mùa</p></div>
+                            <span class="dish-price">145.000đ</span>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <figure class="menu-photo">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" width="900" height="600" alt="Món nướng dùng chung trong bữa ăn" loading="lazy">
+                            <span class="dish-number">03</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Set nướng sum vầy</h3><p>Thịt nướng · Rau củ · Nước chấm nhà làm</p></div>
+                            <span class="dish-price">289.000đ</span>
+                        </div>
+                    </article>
+                </div>
+
+                <a class="text-link menu-more" href="thuc-don.html">Xem thực đơn đầy đủ <span aria-hidden="true">→</span></a>
+
+                <p class="menu-disclaimer">* Tên món và giá bán trên website là dữ liệu minh họa phục vụ bài tập học tập.</p>
+            </div>
+        </section>
+
+        <!-- Slide món ăn (băng chuyền): một dải ngang chứa nhiều <article class="slide">.
+             CSS "scroll-snap" làm các slide dừng đúng vị trí khi cuộn/vuốt; 2 nút ‹ › dùng JavaScript để trượt sang trái/phải.
+             Nếu tắt JavaScript, người dùng vẫn vuốt hoặc kéo thanh cuộn được -->
+        <section class="slider-section section-wrap" id="mon-noi-bat">
+            <div class="slider-head">
+                <div class="section-heading">
+                    <p class="eyebrow">MÓN NỔI BẬT</p>
+                    <h2>Gợi ý từ <em>bếp Mộc.</em></h2>
+                </div>
+                <div class="slider-buttons">
+                    <button type="button" class="slider-btn" id="slide-prev" aria-label="Món trước">‹</button>
+                    <button type="button" class="slider-btn" id="slide-next" aria-label="Món tiếp theo">›</button>
+                </div>
+            </div>
+            <div class="slider-track" id="slider-track" tabindex="0" aria-label="Danh sách món nổi bật, dùng nút hoặc vuốt ngang để xem thêm">
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Đĩa món chính nóng hổi" loading="lazy">
+                            <span class="dish-number">01</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Phở bò Mộc</h3><p>Nước dùng hầm xương · Bò tái</p></div>
+                            <span class="dish-price">85.000đ</span>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món nướng thơm lừng" loading="lazy">
+                            <span class="dish-number">02</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Bún chả nướng</h3><p>Thịt nướng than · Bún tươi · Rau sống</p></div>
+                            <span class="dish-price">110.000đ</span>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món mặn ăn cùng cơm" loading="lazy">
+                            <span class="dish-number">03</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Cá kho tộ</h3><p>Cá kho đậm vị · Cơm trắng</p></div>
+                            <span class="dish-price">165.000đ</span>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món chiên giòn khai vị" loading="lazy">
+                            <span class="dish-number">04</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Chả giò giòn</h3><p>Nhân thịt, rau củ · Nước mắm chua ngọt</p></div>
+                            <span class="dish-price">75.000đ</span>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Bát salad rau củ tươi" loading="lazy">
+                            <span class="dish-number">05</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Salad rau củ Mộc</h3><p>Rau củ theo mùa · Sốt chanh</p></div>
+                            <span class="dish-price">89.000đ</span>
+                        </div>
+                    </article>
+                    <article class="slide">
+                        <figure class="slide-photo">
+                            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món tráng miệng ngọt nhẹ" loading="lazy">
+                            <span class="dish-number">06</span>
+                        </figure>
+                        <div class="dish-info">
+                            <div><h3>Bánh ngọt tráng miệng</h3><p>Bánh mềm · Mật ong · Trái cây</p></div>
+                            <span class="dish-price">69.000đ</span>
+                        </div>
+                    </article>
+            </div>
+        </section>
+
+        <!-- Điểm nhấn và không gian -->
+        <section class="space-section section-wrap" id="khong-gian">
+            <div class="space-image">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" width="1400" height="940" alt="Không gian nhà hàng với bàn ghế gỗ và ánh sáng ấm" loading="lazy">
+            </div>
+            <div class="space-copy">
+                <p class="eyebrow">KHÔNG GIAN MỘC</p>
+                <h2>Một chiếc bàn,<br><em>nhiều câu chuyện.</em></h2>
+                <p>Ánh sáng dịu, chất liệu gỗ ấm và cách sắp đặt gần gũi tạo nên không gian phù hợp cho bữa cơm gia đình, buổi gặp gỡ bạn bè hay những dịp đặc biệt.</p>
+                <ul class="feature-list">
+                    <li>Không gian ấm cúng, gần gũi</li>
+                    <li>Khu vực bàn nhóm và gia đình</li>
+                    <li>Phù hợp cho những buổi gặp mặt</li>
+                </ul>
+                <a class="text-link" href="#dat-ban">Lên kế hoạch ghé thăm <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <!-- Video giới thiệu (Bài đa phương tiện): thẻ <video> với controls (nút điều khiển), poster (ảnh bìa),
+             <source> chỉ nguồn tệp; dòng chữ bên trong hiện ra nếu trình duyệt không hỗ trợ video.
+             Muốn dùng video của riêng bạn: chép tệp vào thư mục media/ và đổi tên trong src -->
+        <section class="video-section section-wrap" id="video">
+            <div class="section-heading">
+                <p class="eyebrow">GIỚI THIỆU NHANH</p>
+                <h2>Xem Mộc <em>qua video.</em></h2>
+            </div>
+            <video controls preload="metadata" poster="media/poster.jpg" width="1280" height="720">
+                <source src="media/gioi-thieu.mp4" type="video/mp4">
+                Trình duyệt của bạn không hỗ trợ thẻ video.
+            </video>
+        </section>
+
+        <!-- Thư viện ảnh: mỗi ảnh là một <figure> có chú thích <figcaption>; CSS Grid chia 3 cột (2 cột trên điện thoại) -->
+        <section class="gallery-section section-wrap" id="thu-vien">
+            <div class="section-heading">
+                <p class="eyebrow">KHOẢNH KHẮC TẠI MỘC</p>
+                <h2>Thư viện <em>hình ảnh.</em></h2>
+            </div>
+            <div class="gallery-grid">
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Đĩa món ăn được bày trí đẹp mắt" loading="lazy">
+                        <figcaption>Món chính</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Bát salad rau củ tươi" loading="lazy">
+                        <figcaption>Rau củ theo mùa</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món ăn nóng hổi vừa ra bếp" loading="lazy">
+                        <figcaption>Từ căn bếp Mộc</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Bàn ăn trong không gian nhà hàng ấm cúng" loading="lazy">
+                        <figcaption>Góc bàn nhóm</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Bữa ăn chung của nhiều người" loading="lazy">
+                        <figcaption>Bữa cơm sum vầy</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" width="800" height="600" alt="Món nướng dùng chung" loading="lazy">
+                        <figcaption>Set nướng</figcaption>
+                    </figure>
+            </div>
+        </section>
+
+        <!-- Bảng giờ hoạt động: dùng <table>, <thead> (hàng tiêu đề), <tbody> (nội dung), <tr> hàng, <th>/<td> ô -->
+        <section class="hours-section" id="gio-mo-cua">
+            <div class="section-wrap hours-layout">
+                <div>
+                    <p class="eyebrow eyebrow-light">MỘC LUÔN CHÀO ĐÓN BẠN</p>
+                    <h2>Hẹn gặp bạn<br><em>bên bàn ăn.</em></h2>
+                </div>
+                <div class="hours-table-wrap">
+                    <table>
+                        <thead><tr><th>Ngày</th><th>Giờ phục vụ</th></tr></thead>
+                        <tbody>
+                            <tr><td>Thứ Hai – Thứ Sáu</td><td>10:00 – 22:00</td></tr>
+                            <tr><td>Thứ Bảy – Chủ Nhật</td><td>09:00 – 22:00</td></tr>
+                        </tbody>
+                    </table>
+                    <p class="hours-note">* Giờ hoạt động là thông tin mẫu trong dự án.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biểu mẫu đặt bàn (Bài biểu mẫu): <form> chứa các ô nhập <input>, danh sách chọn <select>, ô nhiều dòng <textarea>.
+             Mỗi <label for="..."> gắn với ô nhập có id trùng tên; "required" bắt buộc nhập; "name" là tên trường khi gửi dữ liệu -->
+        <section class="booking-section section-wrap" id="dat-ban">
+            <div class="booking-copy">
+                <p class="eyebrow">ĐẶT BÀN</p>
+                <h2>Dành riêng cho bạn<br><em>một chỗ ngồi.</em></h2>
+                <p>Điền thông tin bên cạnh để tạo một yêu cầu đặt bàn mẫu. Đây là biểu mẫu minh họa, chưa gửi dữ liệu đến nhà hàng thật.</p>
+                <p class="booking-contact">Cần hỗ trợ? <strong>0123 456 789</strong></p>
+            </div>
+
+            <form class="booking-form" id="booking-form" action="#dat-ban" method="get" autocomplete="on">
+                <!-- Hộp thông báo thành công: ban đầu bị ẩn (thuộc tính hidden), JavaScript sẽ hiện ra sau khi gửi form -->
+                <div class="booking-success" id="booking-success" role="status" aria-live="polite" hidden></div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="full-name">Họ và tên</label>
+                        <input type="text" id="full-name" name="ho-ten" placeholder="Tên của bạn" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" id="phone" name="so-dien-thoai" placeholder="0912345678" pattern="0[0-9]{9}" title="Nhập số điện thoại gồm 10 chữ số, bắt đầu bằng 0" autocomplete="tel" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="booking-date">Ngày đến</label>
+                        <input type="date" id="booking-date" name="ngay-den" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="booking-time">Giờ đến</label>
+                        <input type="time" id="booking-time" name="gio-den" required>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="guest-count">Số lượng khách</label>
+                    <select id="guest-count" name="so-khach" required>
+                        <option value="" selected disabled>Chọn số lượng khách</option>
+                        <option value="1-2">1–2 khách</option>
+                        <option value="3-4">3–4 khách</option>
+                        <option value="5-8">5–8 khách</option>
+                        <option value="tren-8">Trên 8 khách</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="note">Ghi chú thêm <span>(không bắt buộc)</span></label>
+                    <textarea id="note" name="ghi-chu" rows="3" placeholder="Bạn có yêu cầu nào khác không?"></textarea>
+                </div>
+                <button class="button button-dark" type="submit">Gửi yêu cầu đặt bàn <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
+
+        <!-- Liên hệ và bản đồ nhúng: <address> cho thông tin liên hệ, <iframe> nhúng Google Maps (Bài khung nội tuyến) -->
+        <section class="contact-section" id="lien-he">
+            <div class="section-wrap contact-layout">
+                <div class="contact-copy">
+                    <p class="eyebrow eyebrow-light">THÔNG TIN LIÊN HỆ</p>
+                    <h2>Mộc Restaurant</h2>
+                    <address>
+                        Lâm Đồng, Việt Nam<br>
+                        Điện thoại: <a href="tel:0123456789">0123 456 789</a><br>
+                        Email: <a href="mailto:hello@mocrestaurant.example">hello@mocrestaurant.example</a>
+                    </address>
+                    <a class="text-link text-link-light" href="mailto:hello@mocrestaurant.example">Gửi email cho Mộc <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="map-frame">
+                    <iframe title="Bản đồ khu vực Đà Lạt, Lâm Đồng" src="https://www.google.com/maps?q=Da+Lat,+Lam+Dong,+Vietnam&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- <footer> = chân trang -->
+    <footer class="site-footer">
+        <a class="footer-brand" href="#trang-chu">MỘC <span>RESTAURANT</span></a>
+        <p>Tinh hoa ẩm thực Việt · Lâm Đồng</p>
+        <!-- Liên kết tới TRANG WEB BÊN NGOÀI: href là địa chỉ đầy đủ (https://...).
+             target="_blank" mở tab mới; rel="noopener noreferrer" giúp bảo mật khi mở tab mới -->
+        <p class="footer-links">
+            <a href="https://vi.wikipedia.org/wiki/%E1%BA%A8m_th%E1%BB%B1c_Vi%E1%BB%87t_Nam" target="_blank" rel="noopener noreferrer">Ẩm thực Việt Nam</a>
+            <a href="https://vi.wikipedia.org/wiki/%C4%90%C3%A0_L%E1%BA%A1t" target="_blank" rel="noopener noreferrer">Giới thiệu Đà Lạt</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Da+Lat+Lam+Dong" target="_blank" rel="noopener noreferrer">Chỉ đường Google Maps</a>
+        </p>
+        <p class="copyright">© 2026 Mộc Restaurant. Website học tập – Tin học 12.</p>
+    </footer>
+
+    <!-- JavaScript: chạy khi người dùng bấm "Gửi". Trình duyệt tự kiểm tra các ô "required" trước,
+         nếu hợp lệ thì sự kiện "submit" xảy ra -> ta chặn việc tải lại trang, hiện thông báo và xóa form -->
+    <script>
+        var form = document.getElementById("booking-form");
+        var box = document.getElementById("booking-success");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();                       // không tải lại trang
+
+            var ten = form.elements["ho-ten"].value;
+            var ngay = form.elements["ngay-den"].value.split("-").reverse().join("/");  // yyyy-mm-dd -> dd/mm/yyyy
+            var gio = form.elements["gio-den"].value;
+            var khach = form.elements["so-khach"].selectedOptions[0].text;
+
+            box.innerHTML = "<strong>✔ Đặt bàn thành công!</strong>" +
+                "Cảm ơn " + ten.replace(/[<>&]/g, "") + ". Mộc đã ghi nhận bàn cho " + khach +
+                " vào lúc " + gio + " ngày " + ngay + ". Nhà hàng sẽ liên hệ xác nhận sớm.";
+            box.hidden = false;
+            form.reset();                                 // xóa dữ liệu đã nhập
+            box.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+    </script>
+
+    <!-- JavaScript cho slide món ăn: bấm nút thì cuộn dải slide sang trái/phải đúng bằng chiều rộng một slide -->
+    <script>
+        var track = document.getElementById("slider-track");
+
+        function truot(huong) {
+            var slide = track.querySelector(".slide");
+            var buoc = slide.offsetWidth + 24;            // chiều rộng một slide + khoảng cách (24px)
+            track.scrollBy({ left: huong * buoc, behavior: "smooth" });
+        }
+
+        document.getElementById("slide-prev").addEventListener("click", function () { truot(-1); });
+        document.getElementById("slide-next").addEventListener("click", function () { truot(1); });
+    </script>
+</body>
+</html>
