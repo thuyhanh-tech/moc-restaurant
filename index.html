@@ -3,29 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Mô tả ngắn hiển thị trên Google; viewport giúp web hiển thị đúng trên điện thoại -->
+    
     <meta name="description" content="Mộc Restaurant - không gian ẩm thực Việt tinh tế tại Lâm Đồng.">
     <title>Mộc Restaurant | Tinh hoa ẩm thực Việt</title>
-    <!-- Liên kết tới tệp CSS ngoài (Bài CSS): tách phần giao diện khỏi nội dung -->
+  
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Phần đầu trang: logo và thanh điều hướng -->
-    <!-- <header> = phần đầu trang. id="trang-chu" là "mỏ neo" để liên kết #trang-chu cuộn về đây -->
+  
     <header class="site-header" id="trang-chu">
         <a class="brand" href="#trang-chu" aria-label="Mộc Restaurant - Trang chủ">
             <span class="brand-mark">M</span>
             <span class="brand-name">MỘC <small>RESTAURANT</small></span>
         </a>
 
-        <!-- <nav> = menu điều hướng. Mỗi <a href="#id"> là siêu liên kết nội bộ tới phần có id tương ứng -->
+       
         <nav class="main-nav" aria-label="Điều hướng chính">
             <a href="#gioi-thieu">Câu chuyện</a>
             <a href="#thuc-don">Thực đơn</a>
             <a href="#mon-noi-bat">Món nổi bật</a>
             <a href="#khong-gian">Không gian</a>
             <a href="#thu-vien">Hình ảnh</a>
-            <!-- Liên kết tới TRANG KHÁC trong cùng website: href trỏ tới tên tệp HTML -->
+           
             <a href="thuc-don.html">Thực đơn đầy đủ</a>
             <a href="#lien-he">Liên hệ</a>
         </nav>
@@ -34,9 +33,9 @@
     </header>
 
     <main>
-        <!-- Banner chính -->
+      
         <section class="hero" aria-labelledby="hero-title">
-            <!-- Ảnh nền đặt bằng CSS (background-image); role="img" + aria-label mô tả cho người dùng trình đọc màn hình -->
+          
             <div class="hero-image" role="img" aria-label="Không gian nhà hàng ấm cúng với bàn ăn được chuẩn bị tinh tế"></div>
             <div class="hero-shade"></div>
             <div class="hero-content">
@@ -51,7 +50,7 @@
             <div class="hero-note" aria-hidden="true"><span>01</span> MỘC RESTAURANT · LÂM ĐỒNG</div>
         </section>
 
-        <!-- Giới thiệu nhà hàng -->
+       
         <section class="intro section-wrap" id="gioi-thieu">
             <div class="section-heading">
                 <p class="eyebrow">CÂU CHUYỆN CỦA MỘC</p>
@@ -64,8 +63,7 @@
             </div>
         </section>
 
-        <!-- Thực đơn: mỗi món là một <article>; ảnh nằm trong <figure>; tên món <h3>; giá <span>.
-             Ba thẻ được CSS Grid xếp thành 3 cột (xem .menu-grid trong style.css) -->
+    
         <section class="menu-section" id="thuc-don">
             <div class="section-wrap">
                 <div class="menu-heading">
@@ -117,9 +115,7 @@
             </div>
         </section>
 
-        <!-- Slide món ăn (băng chuyền): một dải ngang chứa nhiều <article class="slide">.
-             CSS "scroll-snap" làm các slide dừng đúng vị trí khi cuộn/vuốt; 2 nút ‹ › dùng JavaScript để trượt sang trái/phải.
-             Nếu tắt JavaScript, người dùng vẫn vuốt hoặc kéo thanh cuộn được -->
+       
         <section class="slider-section section-wrap" id="mon-noi-bat">
             <div class="slider-head">
                 <div class="section-heading">
@@ -195,7 +191,7 @@
             </div>
         </section>
 
-        <!-- Điểm nhấn và không gian -->
+       
         <section class="space-section section-wrap" id="khong-gian">
             <div class="space-image">
                 <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=85" width="1400" height="940" alt="Không gian nhà hàng với bàn ghế gỗ và ánh sáng ấm" loading="lazy">
@@ -213,9 +209,6 @@
             </div>
         </section>
 
-        <!-- Video giới thiệu (Bài đa phương tiện): thẻ <video> với controls (nút điều khiển), poster (ảnh bìa),
-             <source> chỉ nguồn tệp; dòng chữ bên trong hiện ra nếu trình duyệt không hỗ trợ video.
-             Muốn dùng video của riêng bạn: chép tệp vào thư mục media/ và đổi tên trong src -->
         <section class="video-section section-wrap" id="video">
             <div class="section-heading">
                 <p class="eyebrow">GIỚI THIỆU NHANH</p>
@@ -227,7 +220,7 @@
             </video>
         </section>
 
-        <!-- Thư viện ảnh: mỗi ảnh là một <figure> có chú thích <figcaption>; CSS Grid chia 3 cột (2 cột trên điện thoại) -->
+     
         <section class="gallery-section section-wrap" id="thu-vien">
             <div class="section-heading">
                 <p class="eyebrow">KHOẢNH KHẮC TẠI MỘC</p>
@@ -261,7 +254,7 @@
             </div>
         </section>
 
-        <!-- Bảng giờ hoạt động: dùng <table>, <thead> (hàng tiêu đề), <tbody> (nội dung), <tr> hàng, <th>/<td> ô -->
+   
         <section class="hours-section" id="gio-mo-cua">
             <div class="section-wrap hours-layout">
                 <div>
@@ -281,8 +274,6 @@
             </div>
         </section>
 
-        <!-- Biểu mẫu đặt bàn (Bài biểu mẫu): <form> chứa các ô nhập <input>, danh sách chọn <select>, ô nhiều dòng <textarea>.
-             Mỗi <label for="..."> gắn với ô nhập có id trùng tên; "required" bắt buộc nhập; "name" là tên trường khi gửi dữ liệu -->
         <section class="booking-section section-wrap" id="dat-ban">
             <div class="booking-copy">
                 <p class="eyebrow">ĐẶT BÀN</p>
@@ -292,7 +283,7 @@
             </div>
 
             <form class="booking-form" id="booking-form" action="#dat-ban" method="get" autocomplete="on">
-                <!-- Hộp thông báo thành công: ban đầu bị ẩn (thuộc tính hidden), JavaScript sẽ hiện ra sau khi gửi form -->
+               
                 <div class="booking-success" id="booking-success" role="status" aria-live="polite" hidden></div>
                 <div class="form-row">
                     <div class="form-field">
@@ -332,7 +323,7 @@
             </form>
         </section>
 
-        <!-- Liên hệ và bản đồ nhúng: <address> cho thông tin liên hệ, <iframe> nhúng Google Maps (Bài khung nội tuyến) -->
+      
         <section class="contact-section" id="lien-he">
             <div class="section-wrap contact-layout">
                 <div class="contact-copy">
@@ -352,12 +343,11 @@
         </section>
     </main>
 
-    <!-- <footer> = chân trang -->
+   
     <footer class="site-footer">
         <a class="footer-brand" href="#trang-chu">MỘC <span>RESTAURANT</span></a>
         <p>Tinh hoa ẩm thực Việt · Lâm Đồng</p>
-        <!-- Liên kết tới TRANG WEB BÊN NGOÀI: href là địa chỉ đầy đủ (https://...).
-             target="_blank" mở tab mới; rel="noopener noreferrer" giúp bảo mật khi mở tab mới -->
+        
         <p class="footer-links">
             <a href="https://vi.wikipedia.org/wiki/%E1%BA%A8m_th%E1%BB%B1c_Vi%E1%BB%87t_Nam" target="_blank" rel="noopener noreferrer">Ẩm thực Việt Nam</a>
             <a href="https://vi.wikipedia.org/wiki/%C4%90%C3%A0_L%E1%BA%A1t" target="_blank" rel="noopener noreferrer">Giới thiệu Đà Lạt</a>
@@ -366,8 +356,7 @@
         <p class="copyright"> Mộc Restaurant.</p>
     </footer>
 
-    <!-- JavaScript: chạy khi người dùng bấm "Gửi". Trình duyệt tự kiểm tra các ô "required" trước,
-         nếu hợp lệ thì sự kiện "submit" xảy ra -> ta chặn việc tải lại trang, hiện thông báo và xóa form -->
+
     <script>
         var form = document.getElementById("booking-form");
         var box = document.getElementById("booking-success");
@@ -389,7 +378,7 @@
         });
     </script>
 
-    <!-- JavaScript cho slide món ăn: bấm nút thì cuộn dải slide sang trái/phải đúng bằng chiều rộng một slide -->
+
     <script>
         var track = document.getElementById("slider-track");
 
